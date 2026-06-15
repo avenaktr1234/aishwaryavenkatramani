@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aishwarya Venkatramani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #1a1a1a;
+    --muted:     #555;
+    --faint:     #888;
+    --rule:      #ddd;
+    --accent:    #2b4590;
+    --accent-lt: #e8edf7;
+    --bg:        #fafaf8;
+    --white:     #ffffff;
+    --sidebar-w: 220px;
+    --serif:     'EB Garamond', Georgia, serif;
+    --sans:      'Inter', system-ui, sans-serif;
+  }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--serif);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--white);
+    border-right: 1px solid var(--rule);
+    padding: 2.5rem 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.01em;
+  }
+  .site-tagline {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    color: var(--faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.8rem;
+  }
+
+  /* Lissajous signature */
+  .lissajous {
+    display: block;
+    margin-bottom: 1.8rem;
+    opacity: 0.55;
+  }
+
+  nav { flex: 1; }
+  nav ul { list-style: none; }
+  nav > ul > li { margin-bottom: 0.1rem; }
+
+  nav a {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: block;
+    padding: 0.22rem 0.4rem;
+    border-radius: 3px;
+    transition: color 0.15s, background 0.15s;
+    letter-spacing: 0.01em;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    background: var(--accent-lt);
+  }
+  nav a.active { font-weight: 500; }
+
+  .nav-section-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--faint);
+    margin: 1.1rem 0 0.3rem 0.4rem;
+  }
+
+  /* Writing sub-nav */
+  .subnav { padding-left: 0.8rem; }
+  .subnav a { font-size: 0.73rem; }
+
+  .sidebar-footer {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    color: var(--faint);
+    margin-top: 2rem;
+    line-height: 1.6;
+  }
+  .sidebar-footer a { color: var(--faint); text-decoration: underline; }
+
+  /* ── MAIN ── */
+  #main {
+    flex: 1;
+    max-width: 780px;
+    padding: 3.5rem 3rem 6rem 3.5rem;
+  }
+
+  /* Pages (shown/hidden via JS) */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── TYPOGRAPHY ── */
+  h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin: 2.5rem 0 0.6rem;
+    color: var(--ink);
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+    margin: 2rem 0 0.8rem;
+  }
+  p { margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  .lede {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1.8rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+    line-height: 1.6;
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2rem 0;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── ENTRY LISTS (blog, papers, talks) ── */
+  .entry-list { list-style: none; margin-top: 0.5rem; }
+  .entry-list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 1.2rem;
+    align-items: baseline;
+  }
+  .entry-list li:first-child { border-top: 1px solid var(--rule); }
+  .entry-meta {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    color: var(--faint);
+    min-width: 70px;
+    padding-top: 0.1rem;
+    letter-spacing: 0.03em;
+  }
+  .entry-body { flex: 1; }
+  .entry-title {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .entry-title a { color: inherit; }
+  .entry-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    background: var(--accent-lt);
+    color: var(--accent);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* ── CV TABLE ── */
+  .cv-section { margin-bottom: 2.5rem; }
+  .cv-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0.5rem 1.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9rem;
+  }
+  .cv-year {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--faint);
+    padding-top: 0.15rem;
+  }
+  .cv-content strong { display: block; margin-bottom: 0.1rem; }
+  .cv-content span { color: var(--muted); font-size: 0.85rem; }
+
+  /* ── HOME PAGE ── */
+  .home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 2rem 0;
+  }
+  .home-tile {
+    background: var(--white);
+    padding: 1.2rem 1.4rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .home-tile:hover { background: var(--accent-lt); }
+  .home-tile-label {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .home-tile-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .home-tile-desc {
+    font-family: var(--sans);
+    font-size: 0.73rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .recent-posts { margin-top: 0.5rem; }
+  .recent-posts li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .recent-posts li:first-child { border-top: 1px solid var(--rule); }
+  .recent-date {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* ── WRITING CATEGORY GRID ── */
+  .writing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 1.5rem 0;
+  }
+  .writing-cat {
+    background: var(--white);
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .writing-cat:hover { background: var(--accent-lt); }
+  .writing-cat-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+  .writing-cat-count {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
+
+  /* mobile */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    #sidebar {
+      width: 100%; height: auto; position: relative;
+      padding: 1.2rem 1rem; border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    #main { padding: 2rem 1.2rem 4rem; }
+    .home-grid, .writing-grid { grid-template-columns: 1fr; }
+    .subnav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside id="sidebar">
+  <div class="site-name">Aishwarya Venkatramani</div>
+  <div class="site-tagline">Scientist · Writer · Builder</div>
+
+  <!-- Lissajous curve signature -->
+  <svg class="lissajous" width="80" height="40" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="" id="lissajous-path" stroke="#2b4590" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <nav>
+    <ul>
+      <li><a href="#" data-page="home" class="active">Home</a></li>
+      <li><a href="#" data-page="about">About & CV</a></li>
+
+      <li><p class="nav-section-label">Research</p></li>
+      <li><a href="#" data-page="phd">PhD Work</a></li>
+      <li><a href="#" data-page="postdoc">Postdoc Research</a></li>
+
+      <li><p class="nav-section-label">Activities</p></li>
+      <li><a href="#" data-page="entrepreneurship">Entrepreneurship</a></li>
+      <li><a href="#" data-page="teaching">Teaching</a></li>
+      <li><a href="#" data-page="talks">Talks & Posters</a></li>
+
+      <li><p class="nav-section-label">Writing</p></li>
+      <li><a href="#" data-page="writing">All Writing</a></li>
+      <ul class="subnav">
+        <li><a href="#" data-page="w-sociology">Sociology</a></li>
+        <li><a href="#" data-page="w-phd-reflections">PhD Reflections</a></li>
+        <li><a href="#" data-page="w-philosophy">Philosophy</a></li>
+        <li><a href="#" data-page="w-design">Design</a></li>
+        <li><a href="#" data-page="w-ocean">Ocean & Organisms</a></li>
+        <li><a href="#" data-page="w-mathematics">Mathematics</a></li>
+        <li><a href="#" data-page="w-proteins">Proteins</a></li>
+        <li><a href="#" data-page="w-theology">Theology</a></li>
+        <li><a href="#" data-page="w-personal">Personal</a></li>
+        <li><a href="#" data-page="w-poems">Poems</a></li>
+      </ul>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    Cambridge &amp; Boston<br>
+    <a href="mailto:av@example.com">av@cam.ac.uk</a>
+  </div>
+</aside>
+
+<!-- ══════════ MAIN ══════════ -->
+<main id="main">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <h1>Aishwarya Venkatramani</h1>
+    <p class="lede">Postdoctoral researcher at Cambridge · I build proteins, biosensors, and diagnostics for the world that can't wait for expensive tools — and write about everything else in between.</p>
+
+    <div class="home-grid">
+      <div class="home-tile" onclick="showPage('phd')">
+        <div class="home-tile-label">Research</div>
+        <div class="home-tile-title">PhD & Postdoc Work</div>
+        <div class="home-tile-desc">Enzyme engineering, LAMP diagnostics, open-science reagents</div>
+      </div>
+      <div class="home-tile" onclick="showPage('entrepreneurship')">
+        <div class="home-tile-label">Entrepreneurship</div>
+        <div class="home-tile-title">Eye-Dentify & Beyond</div>
+        <div class="home-tile-desc">Low-cost cataract screening, Stanford d.school, $100k raised</div>
+      </div>
+      <div class="home-tile" onclick="showPage('writing')">
+        <div class="home-tile-label">Writing</div>
+        <div class="home-tile-title">Essays & Poems</div>
+        <div class="home-tile-desc">Philosophy, science, poetry, personal reflection</div>
+      </div>
+      <div class="home-tile" onclick="showPage('talks')">
+        <div class="home-tile-label">Talks</div>
+        <div class="home-tile-title">Talks & Posters</div>
+        <div class="home-tile-desc">Conference presentations, invited lectures</div>
+      </div>
+    </div>
+
+    <h3>Recent Writing</h3>
+    <ul class="recent-posts">
+      <li><span><a href="#" onclick="showPage('w-sociology')">Should STEM grant money go to humanities?</a><span class="tag">Sociology</span></span><span class="recent-date">2024</span></li>
+      <li><span><a href="#" onclick="showPage('w-ocean')">Siphonophores</a><span class="tag">Ocean</span></span><span class="recent-date">2024</span></li>
+      <li><span><a href="#" onclick="showPage('w-philosophy')">Truth as I see it</a><span class="tag">Philosophy</span></span><span class="recent-date">2023</span></li>
+      <li><span><a href="#" onclick="showPage('w-phd-reflections')">Is there light at the end of the tunnel?</a><span class="tag">PhD</span></span><span class="recent-date">2023</span></li>
+      <li><span><a href="#" onclick="showPage('w-poems')">Empathize with E. coli</a><span class="tag">Poem</span></span><span class="recent-date">2023</span></li>
+    </ul>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page" id="page-about">
+    <h1>About & CV</h1>
+    <p class="lede">Physicist turned bioengineer turned biochemist — with stops in Bangalore, San Diego, Stanford, and Cambridge.</p>
+
+    <p>I'm a postdoctoral researcher at the <strong>Open Bioeconomy Lab</strong>, Department of Chemical Engineering and Biotechnology, University of Cambridge, supervised by Dr Jenny Molloy and Dr Lisa Hall. My research sits at the intersection of protein engineering, open-science diagnostics, and low-cost global health tools.</p>
+
+    <p>Before Cambridge, I completed an MS in Bioengineering/Biophysics at <strong>Stanford</strong> (Jennifer Dionne's nanophotonics group) and a BS in Physics at <strong>UC San Diego</strong>. I'm originally from Bangalore.</p>
+
+    <p>Outside the lab I write essays and poetry, co-host podcasts on emergence and biology, and am developing a personal film trilogy. I co-founded Eye-Dentify at Stanford — a low-cost cataract screening device — and contribute to open-science communities including Reclone.</p>
+
+    <hr class="rule">
+
+    <h2>Education</h2>
+    <div class="cv-section">
+      <div class="cv-row"><div class="cv-year">2021–2025</div><div class="cv-content"><strong>PhD, Biotechnology</strong><span>University of Cambridge · Viva passed January 2025</span></div></div>
+      <div class="cv-row"><div class="cv-year">2016–2018</div><div class="cv-content"><strong>MS, Bioengineering / Biophysics</strong><span>Stanford University · Dionne Nanophotonics Lab</span></div></div>
+      <div class="cv-row"><div class="cv-year">2012–2016</div><div class="cv-content"><strong>BS, Physics</strong><span>UC San Diego</span></div></div>
+    </div>
+
+    <h2>Positions</h2>
+    <div class="cv-section">
+      <div class="cv-row"><div class="cv-year">2025–</div><div class="cv-content"><strong>Postdoctoral Researcher</strong><span>Open Bioeconomy Lab, Cambridge · PI: Dr Jenny Molloy, Dr Lisa Hall</span></div></div>
+      <div class="cv-row"><div class="cv-year">2018–2021</div><div class="cv-content"><strong>Research & Consulting</strong><span>Lagos · Bangalore · Cambridge</span></div></div>
+      <div class="cv-row"><div class="cv-year">2016–2018</div><div class="cv-content"><strong>Co-founder, Eye-Dentify</strong><span>Stanford Design for Extreme Affordability</span></div></div>
+    </div>
+
+    <h2>Selected Awards & Fellowships</h2>
+    <div class="cv-section">
+      <div class="cv-row"><div class="cv-year">2025</div><div class="cv-content"><strong>HHWF Postdoctoral Fellowship (applicant)</strong><span>Helen Hay Whitney Foundation</span></div></div>
+      <div class="cv-row"><div class="cv-year">2017</div><div class="cv-content"><strong>$100k raised</strong><span>Eye-Dentify, Stanford Design for Extreme Affordability</span></div></div>
+    </div>
+  </div>
+
+  <!-- PhD -->
+  <div class="page" id="page-phd">
+    <h1>PhD Work</h1>
+    <p class="lede">Mechanistic biochemistry of human purple acid phosphatase (hPAP/TRACP) — a binuclear metalloenzyme at the intersection of pH-dependent kinetics, cooperativity, and recombinant expression.</p>
+
+    <p>My PhD at Cambridge focused on the recombinant expression and mechanistic characterisation of <strong>human purple acid phosphatase (hPAP/TRACP)</strong>, supervised by Dr Jenny Molloy. TRACP is a Fe(III)–Zn(II) binuclear metalloenzyme implicated in bone resorption and macrophage function.</p>
+
+    <h2>Key Findings</h2>
+    <p>I developed a pH-dependent two-state kinetic model (E₁/E₂) to explain TRACP's unusual kinetic behaviour, and measured extreme product release asymmetry — the enzyme releases its alcohol product (ROH) ~10³–10⁴× faster than inorganic phosphate (Pᵢ). I also characterised monomeric cooperativity (Hill coefficients 1.2–2.8), challenging the assumption that cooperativity requires oligomeric assembly.</p>
+
+    <h2>Methods & Systems</h2>
+    <p>Expression across multiple systems including <em>E. coli</em> Origami B; SEC-MALS, mass photometry, LC-MS/MS, CD spectroscopy; kinetic modelling.</p>
+
+    <h2>Publications</h2>
+    <ul class="entry-list">
+      <li>
+        <div class="entry-meta">in revision</div>
+        <div class="entry-body">
+          <span class="entry-title">Recombinant expression and mechanistic characterisation of human purple acid phosphatase</span>
+          <div class="entry-desc">Venkatramani A et al. · Biotechnology and Applied Biochemistry</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- POSTDOC -->
+  <div class="page" id="page-postdoc">
+    <h1>Postdoc Research</h1>
+    <p class="lede">Open-science protein tools, LAMP diagnostics, and low-cost fluorometric assays — building the reagent commons for biology.</p>
+
+    <h2>scFv-based Enzyme Regulators</h2>
+    <p>Engineering single-chain antibody fragments (scFv) as allosteric regulators of hot-start DNA polymerases. Key findings include catch-bond-like behaviour, differential k<sub>off</sub> signatures across polymerase families, and a DeepVent melt-curve headline result. Targeting <em>Nucleic Acids Research</em>.</p>
+
+    <h2>pHmScarlet-ELP-TGP-Bst Biosensor</h2>
+    <p>A ratiometric pH biosensor integrated with LAMP diagnostics, incorporating elastin-like polypeptide (ELP) phase-transition chemistry for macroscopic readout. Validated with <em>P. malariae</em> 18S rRNA template on CLARIOstar plate reader.</p>
+
+    <h2>Low-cost Fluorometric Assays</h2>
+    <p>In-house EvaGreen synthesis and optimisation for low-resource DNA polymerase activity assays. PLOS ONE paper under revision.</p>
+
+    <h2>Human PAP (ongoing)</h2>
+    <p>Continued mechanistic and structural characterisation of hPAP, integrating SEC-MALS, mass photometry, and LC-MS/MS assignments.</p>
+  </div>
+
+  <!-- ENTREPRENEURSHIP -->
+  <div class="page" id="page-entrepreneurship">
+    <h1>Entrepreneurship</h1>
+    <p class="lede">Building tools for the people who need them most — starting with a $5 cataract screener designed in a Stanford basement.</p>
+
+    <h2>Eye-Dentify</h2>
+    <p>Co-founded at Stanford's <strong>Design for Extreme Affordability</strong> programme. Eye-Dentify is a low-cost cataract screening device designed for community health workers in low-resource settings, enabling early detection without an ophthalmologist. We raised $100,000 and piloted in field settings.</p>
+    <p>The project taught me that the hardest design problem is not technical — it's understanding what a busy, underpaid health worker can actually do with a device at 7am before clinic opens.</p>
+
+    <h2>Consulting & Advisory</h2>
+    <p>Biotech consulting and advisory roles across Cambridge, Bangalore, and Lagos — spanning early-stage company building, grant writing, and science communication for global health contexts.</p>
+
+    <h2>Open Science</h2>
+    <p>Active contributor to <strong>Reclone</strong> and other open-science reagent communities. Believer that the reagent commons is infrastructure as important as roads.</p>
+  </div>
+
+  <!-- TEACHING -->
+  <div class="page" id="page-teaching">
+    <h1>Teaching</h1>
+    <p class="lede">Teaching is thinking out loud with company.</p>
+
+    <p>Details of supervisions, workshops, and outreach activities — add your content here.</p>
+
+    <h3>Supervisions & Tutoring</h3>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Cambridge</div><div class="entry-body"><span class="entry-title">Undergraduate biochemistry supervisions</span><div class="entry-desc">Add details</div></div></li>
+    </ul>
+
+    <h3>Outreach</h3>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Ongoing</div><div class="entry-body"><span class="entry-title">Science communication & podcasting</span><div class="entry-desc">Podcasts on emergence and biology</div></div></li>
+    </ul>
+  </div>
+
+  <!-- TALKS -->
+  <div class="page" id="page-talks">
+    <h1>Talks & Posters</h1>
+    <p class="lede">Selected presentations — add your conference history here.</p>
+
+    <h3>Talks</h3>
+    <ul class="entry-list">
+      <li><div class="entry-meta">2026</div><div class="entry-body"><span class="entry-title">GemBio @ ICLR, Rio de Janeiro</span><div class="entry-desc">Computational biology networking; Nature Biotechnology Comment pitch on geographic bias in ML protein design</div></div></li>
+      <li><div class="entry-meta">2025</div><div class="entry-body"><span class="entry-title">PhD Viva</span><div class="entry-desc">University of Cambridge · Passed January 2025</div></div></li>
+    </ul>
+
+    <h3>Posters</h3>
+    <ul class="entry-list">
+      <li><div class="entry-meta">—</div><div class="entry-body"><span class="entry-title">Add your posters here</span><div class="entry-desc">Conference, year, co-authors</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING HUB -->
+  <div class="page" id="page-writing">
+    <h1>Writing</h1>
+    <p class="lede">Essays, poems, and reflections — on science, philosophy, the sea, and the self.</p>
+
+    <div class="writing-grid">
+      <div class="writing-cat" onclick="showPage('w-sociology')">
+        <div class="writing-cat-name">Sociology</div>
+        <div class="writing-cat-count">1 essay</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-phd-reflections')">
+        <div class="writing-cat-name">PhD Reflections</div>
+        <div class="writing-cat-count">5 essays</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-philosophy')">
+        <div class="writing-cat-name">Philosophy</div>
+        <div class="writing-cat-count">6 essays</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-design')">
+        <div class="writing-cat-name">Design</div>
+        <div class="writing-cat-count">1 essay</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-ocean')">
+        <div class="writing-cat-name">Ocean & Small Organisms</div>
+        <div class="writing-cat-count">2 essays</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-mathematics')">
+        <div class="writing-cat-name">Mathematics</div>
+        <div class="writing-cat-count">1 essay</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-proteins')">
+        <div class="writing-cat-name">Proteins</div>
+        <div class="writing-cat-count">1 essay</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-theology')">
+        <div class="writing-cat-name">Theology</div>
+        <div class="writing-cat-count">essays</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-personal')">
+        <div class="writing-cat-name">Personal</div>
+        <div class="writing-cat-count">1 essay</div>
+      </div>
+      <div class="writing-cat" onclick="showPage('w-poems')">
+        <div class="writing-cat-name">Poems</div>
+        <div class="writing-cat-count">25 poems</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITING: SOCIOLOGY -->
+  <div class="page" id="page-w-sociology">
+    <h1>Sociology</h1>
+    <ul class="entry-list">
+      <li>
+        <div class="entry-meta">Essay</div>
+        <div class="entry-body">
+          <span class="entry-title"><a href="https://drive.google.com/open?id=PLACEHOLDER" target="_blank">Should STEM grant money go to humanities?</a></span>
+          <div class="entry-desc">A case for funding the disciplines that help science understand itself — and its consequences.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- WRITING: PHD REFLECTIONS -->
+  <div class="page" id="page-w-phd-reflections">
+    <h1>PhD Reflections</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1TczpmqCAy6PT9GsNIw_4dKMG03O_ht_x6tgkKRo1-kY" target="_blank">Insights for a PhD</a></span><div class="entry-desc">What the process actually teaches you — which is rarely what you expected.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">Creativity as a process</span><div class="entry-desc">On the relationship between constraint, boredom, and original thought.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">From consulting to PhD</span><div class="entry-desc">Why I left a well-paying job to pipette things in a cold room.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">Is there light at the end of the tunnel?</span><div class="entry-desc">Written in year three. Spoiler: yes.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">The grass is greener when done</span><div class="entry-desc">Post-PhD reflections on what it felt like to finally finish.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: PHILOSOPHY -->
+  <div class="page" id="page-w-philosophy">
+    <h1>Philosophy</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=11UKpJggotuDouX08qcf6EQ3jneasPjUjhOkPya-04cU" target="_blank">Truth as I see it</a></span><div class="entry-desc">A personal epistemology.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=106T7jxnyKB3BnJk0F7SnOZFAko5f9WWt" target="_blank">Violence in The Aeneid</a></span><div class="entry-desc">How Virgil's treatment of violence shaped — and reflected — the productivity of Roman imperial culture.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1YTaecQooSassqEudk5HYmBO2WS8IbiFtVVnJd" target="_blank">Conception of liberty</a></span><div class="entry-desc">What does it mean to be free?</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1L9v6RTlzzsFoiroexG6gklCnu-sgsBdI7_UkKjv_xMY" target="_blank">Consciousness, origin and free will</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1DtGF8NpRt16ZmdCUW7rxb1am86-GPowvmHRYiVqpc9U" target="_blank">Thinking in abstraction</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1tWxf8EawRmEppvZez-AFtFVP15V_956xXufKYJxYRrM" target="_blank">Thoughts become actions</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1KBqmDbhNnszeaPo6Vk1HgeqA3QoxPKhQ-ayhLNYxoSk" target="_blank">Friends as a game</a></span><div class="entry-desc">Game-theoretic reflections on friendship and social bonds.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: DESIGN -->
+  <div class="page" id="page-w-design">
+    <h1>Design</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">The importance of design as a way of thinking</span><div class="entry-desc">Design is not decoration — it is the discipline of making choices under constraint, for someone else.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: OCEAN -->
+  <div class="page" id="page-w-ocean">
+    <h1>Ocean & Small Organisms</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1JWvGmwqPzK4vBjCu1B_tXfekAdZmO8jq8JPG_FhKyBc" target="_blank">Siphonophores</a></span><div class="entry-desc">On the organism that is also a colony — and what that says about identity and the self.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1wcOsj08v3HOi3XdctzOXGHpj2GsyyuralGI7TVbdtk4" target="_blank">Importance of studying lower order organisms</a></span><div class="entry-desc">The most important biology happens in creatures we ignore.</div></div></li>
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1zMbhtWQbk83jXst1B5Z58ULrfDMylxg4h5yXyqLmf2A" target="_blank">How did Jules Verne know and the Sea of Cortez</a></span><div class="entry-desc"></div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: MATHEMATICS -->
+  <div class="page" id="page-w-mathematics">
+    <h1>Mathematics</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">Martin Gardner's three-plane problem</span><div class="entry-desc">On recreational mathematics, elegant problems, and the joy of things that click.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: PROTEINS -->
+  <div class="page" id="page-w-proteins">
+    <h1>Proteins</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">Inclusion bodies</span><div class="entry-desc">The protein that refused to fold — and what it taught me about failure.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: THEOLOGY -->
+  <div class="page" id="page-w-theology">
+    <h1>Theology</h1>
+    <p class="lede">Essays on faith, doubt, and the edges of what science can say.</p>
+    <p style="color: var(--faint); font-family: var(--sans); font-size: 0.85rem;">Essays coming soon.</p>
+  </div>
+
+  <!-- WRITING: PERSONAL -->
+  <div class="page" id="page-w-personal">
+    <h1>Personal & Explorative</h1>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Essay</div><div class="entry-body"><span class="entry-title">All because of a f***ing cranberry</span><div class="entry-desc">How the smallest things change everything.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WRITING: POEMS -->
+  <div class="page" id="page-w-poems">
+    <h1>Poems</h1>
+    <p class="lede">Written across labs, airports, breakups, conferences, and the Cambridge Fens.</p>
+    <ul class="entry-list">
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1-bXKWtGVGfppLXrp2DCi8ntLmLdWUXv-becysuME9gk" target="_blank">Empathize with E. coli</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1lw4XXpGEN47w_yfL85LOI59Mr5-qXv9doqer5CYmqL0" target="_blank">What would he have wanted</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1jkTCtQP9cRxqrIWJJMTjd3HJq9mgCbDeaGT1zxSJpFg" target="_blank">Stepping out of control, stepping into nature's design</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1JJbHZTG1JSK47SOPSqjXgMqo4QDU2qzbMDV1TU96cLg" target="_blank">God's embrace</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=15wCsmvPAtde9-sxsNmjpUAWYIQsvvD5Es88UgzZtfrY" target="_blank">My mind</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1ql2P5Cntr1aSKwNAKuooLtQ8UhxKQkCJc78tQgA-7BM" target="_blank">Paradox at the heart of science, paradox in the heart of life</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1iJUmJj853mSm0fhUYlfrWSI8115CN_PpbjcBuSfKvnQ" target="_blank">Friends</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1BIdv7Ysue2g4wKAkXoBr4NWB585x9jlgdj5OEh3SwkE" target="_blank">Conference</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1k1aEGnJI_k4T6Ds-ysVlFBhF2-zt0-p1_gfFUrJ3Svc" target="_blank">Breakup</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1s8Gh6K-Q3rz6RnAmP3Y36hnjEjGO9EXhMZH_rVKdgxo" target="_blank">The loss of a child</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1Eny5NF9amMFXPZfC4p10KCQjTzw" target="_blank">The NZ guy</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1ZfP9DT4kmgcnvUIHU4tA9xv-jJfoZafoAJihsgdGuFU" target="_blank">Final breakup</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1eOdMMwwB7_5A1cYoNvca8uTr3PXY4vhP16Rr0lWFkEw" target="_blank">Chisel a relationship</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1oqVBcEyZPRPwjMQuszLR4Ivm0ZzgpbrmDTMzq-7kq50" target="_blank">Only puns intended</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1hXsA77ZBN97GeKYBif3zgCkVXqr6zwY50FIkD_fpceI" target="_blank">Leaving a place</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1eTboluSa55QOJV-mgk5MLLvGj4HIydT8C3vvHPigdrw" target="_blank">Engagement</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1g0u3_58OcN3ChQ1LV2NVfFk-skvYNxyL244cWUDG5Oc" target="_blank">I wanna grow old with you</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1ZJQF9psLvjbV0FBHAB58eIJPpIfMdpHqRlvYMp19k0c" target="_blank">My cycle to lab</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1JwLkrDVbBGFp3ar7dieJxYAze60QDdtHK0TwJQl_5xk" target="_blank">More breakup poems</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=15gW7-O1j9c5QSqFmUpsg7VxtzxSZy_bpiAoYOK9eJYc" target="_blank">Flowers</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1-sk0clyq50EGBNbzEqZAmlsHkPBAki_AKuw6CwONCMc" target="_blank">The new guy</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1uUAzIU0ZBbi-5xZOT3qdYRBDxTjDUv2X1A7f2S3V8Eo" target="_blank">Songs of Eden</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1cRn8UOud5LP2NImIl7bw55zZGOyj6swzeUvRM4-lcHI" target="_blank">Fluorescence and Christmas</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1PgdGcELrn4zFjpHnvrDrQoAkC6asDF21ahESx_UMSBg" target="_blank">Leaving things unresolved / incomplete</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=181URyCxnM0VsQMIcAOpLI1XDT1WX4fC-ThrpSTuwJjw" target="_blank">Manta Ray</a></span><div class="entry-desc"></div></div></li>
+      <li><div class="entry-meta">Poem</div><div class="entry-body"><span class="entry-title"><a href="https://drive.google.com/open?id=1LGxHVpjBZWuVUB94zKEU-W6WQJQA19L7dSbljapijpA" target="_blank">The Hermit's Journey</a></span><div class="entry-desc"></div></div></li>
+    </ul>
+  </div>
+
+</main>
+
+<script>
+  // ── Draw Lissajous path ──
+  (function() {
+    const path = document.getElementById('lissajous-path');
+    const W = 80, H = 40, cx = W/2, cy = H/2;
+    const rx = 34, ry = 16;
+    const a = 3, b = 2, delta = Math.PI / 2;
+    const pts = [];
+    for (let t = 0; t <= 2 * Math.PI; t += 0.04) {
+      const x = cx + rx * Math.sin(a * t + delta);
+      const y = cy + ry * Math.sin(b * t);
+      pts.push(`${t === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`);
+    }
+    path.setAttribute('d', pts.join(' ') + 'Z');
+  })();
+
+  // ── Page routing ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+
+    const page = document.getElementById('page-' + id);
+    if (page) page.classList.add('active');
+
+    const link = document.querySelector(`nav a[data-page="${id}"]`);
+    if (link) link.classList.add('active');
+
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('nav a[data-page]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      showPage(a.dataset.page);
+    });
+  });
+</script>
+</body>
+</html>
